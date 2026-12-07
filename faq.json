@@ -1,0 +1,162 @@
+[
+  {
+    "question": "What is NLP?",
+    "alt": [
+      "what does NLP mean",
+      "define natural language processing",
+      "explain NLP"
+    ],
+    "answer": "NLP (Natural Language Processing) is the field of AI that lets computers read, understand and generate human language, for example in chatbots, translation and search."
+  },
+  {
+    "question": "What is tokenization?",
+    "alt": [
+      "what is a token",
+      "explain tokenization",
+      "how does tokenization work"
+    ],
+    "answer": "Tokenization splits text into small units called tokens (usually words or sub-words). 'I love NLP' becomes ['I', 'love', 'NLP']. It is the first step of almost every NLP pipeline."
+  },
+  {
+    "question": "What are stop words?",
+    "alt": [
+      "what is stop word removal",
+      "explain stopwords",
+      "why remove stop words"
+    ],
+    "answer": "Stop words are very common words such as 'the', 'is' and 'and' that carry little meaning. Removing them reduces noise and keeps the informative words."
+  },
+  {
+    "question": "What is lemmatization?",
+    "alt": [
+      "explain lemmatization",
+      "what is a lemma",
+      "difference between stemming and lemmatization"
+    ],
+    "answer": "Lemmatization reduces a word to its dictionary form (lemma): 'running' becomes 'run' and 'better' becomes 'good'. Stemming only chops suffixes, so it is faster but less accurate."
+  },
+  {
+    "question": "What is TF-IDF?",
+    "alt": [
+      "explain tf-idf",
+      "what is term frequency inverse document frequency",
+      "how does tfidf work"
+    ],
+    "answer": "TF-IDF scores how important a word is to a document. TF counts how often the word appears in the document, and IDF lowers the score of words that appear in many documents. This bot uses it to turn sentences into numbers."
+  },
+  {
+    "question": "What is cosine similarity?",
+    "alt": [
+      "explain cosine similarity",
+      "how do you compare two vectors",
+      "how is text similarity measured"
+    ],
+    "answer": "Cosine similarity measures the angle between two vectors. For text vectors, a value near 1 means the texts are very similar and near 0 means they are unrelated. The bot uses it to find the closest FAQ question."
+  },
+  {
+    "question": "What is intent classification?",
+    "alt": [
+      "how does the bot know what i want",
+      "explain intent detection",
+      "what is an intent"
+    ],
+    "answer": "Intent classification predicts what the user wants (greeting, weather, question...). Here it is done with TF-IDF features and a Logistic Regression model trained on example sentences."
+  },
+  {
+    "question": "What is named entity recognition?",
+    "alt": [
+      "what is NER",
+      "explain named entities",
+      "how are cities detected"
+    ],
+    "answer": "Named Entity Recognition (NER) finds names of people, places and organizations in text. The bot uses it to pick out a city name from 'weather in Cairo'."
+  },
+  {
+    "question": "What is POS tagging?",
+    "alt": [
+      "what is part of speech tagging",
+      "explain pos tags",
+      "what are nouns and verbs tagging"
+    ],
+    "answer": "Part-of-speech (POS) tagging labels each word as a noun, verb, adjective and so on, which helps the computer understand sentence structure."
+  },
+  {
+    "question": "What is sentiment analysis?",
+    "alt": [
+      "explain sentiment analysis",
+      "what is polarity of a text"
+    ],
+    "answer": "Sentiment analysis decides whether a text is positive, negative or neutral. The bot uses it to respond kindly when you sound sad."
+  },
+  {
+    "question": "How does this chatbot work?",
+    "alt": [
+      "how do you work",
+      "explain how this bot works",
+      "what is the architecture of this chatbot",
+      "how are you built"
+    ],
+    "answer": "Each message goes through a pipeline: language detection, normalization, tokenization, stop-word removal, lemmatization, POS tagging, NER and sentiment analysis. Then an ML classifier predicts the intent, and the answer comes from the FAQ, Wikipedia, a weather API, a calculator or canned replies."
+  },
+  {
+    "question": "What is machine learning?",
+    "alt": [
+      "explain machine learning in simple words",
+      "define machine learning model",
+      "what is supervised learning"
+    ],
+    "answer": "Machine learning lets computers learn patterns from data instead of being programmed with fixed rules. In supervised learning the model is trained on labelled examples, like sentences tagged with their intent."
+  },
+  {
+    "question": "What is logistic regression?",
+    "alt": [
+      "explain logistic regression",
+      "what classifier do you use"
+    ],
+    "answer": "Logistic regression is a classification algorithm that outputs the probability of each class. This bot uses it to choose the most likely intent for a sentence."
+  },
+  {
+    "question": "What is RAG?",
+    "alt": [
+      "what is retrieval augmented generation",
+      "explain rag",
+      "what does rag mean"
+    ],
+    "answer": "RAG (retrieval-augmented generation) first retrieves relevant documents, here a Wikipedia article, and then lets a language model write the answer based on them, which reduces made-up facts."
+  },
+  {
+    "question": "What is a language model?",
+    "alt": [
+      "what is an LLM",
+      "explain large language models",
+      "what is a large language model"
+    ],
+    "answer": "A language model predicts the next word in a text. Large language models (LLMs) are trained on huge amounts of text and can write code, answer questions and summarize documents."
+  },
+  {
+    "question": "What is word embedding?",
+    "alt": [
+      "explain word embeddings",
+      "what is word2vec",
+      "what are vector representations of words"
+    ],
+    "answer": "A word embedding represents a word as a vector of numbers so that words with similar meanings are close together. Word2Vec and GloVe are well-known examples."
+  },
+  {
+    "question": "Which languages do you support?",
+    "alt": [
+      "do you speak arabic",
+      "can you understand arabic",
+      "what languages do you know"
+    ],
+    "answer": "I understand English and Arabic. The language is detected automatically from the characters in your message."
+  },
+  {
+    "question": "What is a chatbot?",
+    "alt": [
+      "define chatbot",
+      "explain what a chatbot is"
+    ],
+    "answer": "A chatbot is a program that holds a conversation with people in natural language, through text or voice. Chatbots can be rule-based, retrieval-based or generative."
+  }
+]
