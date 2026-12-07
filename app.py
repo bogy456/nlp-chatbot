@@ -76,28 +76,6 @@ if user_text:
     st.session_state.last = reply
 
 # ------------------------------------------------------------------ layout
-chat_col, nlp_col = st.columns([3, 2])
-
-with chat_col:
-    for msg in st.session_state.messages:
-        with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
-
-with nlp_col:
-    st.subheader("🔍 NLP pipeline inspector")
-    last = st.session_state.last
-    if not last:
-        st.info("Send a message to see how the bot analysed it, step by step.")
-    else:
-        a = last.analysis
-        c1, c2 = st.columns(2)
-        c1.metric("Intent", last.intent)
-        c2.metric("Confidence", f"{last.confidence:.0%}")
-        st.write(f"**Answer source:** {last.source}")
-        st.write(f"**1. Language:** {a.get('language')}")
-        st.write(f"**2. Tokens:** {a.get('tokens')}")
-        st.write(f"**3. Without stop words:** {a.get('without_stopwords')}")
-        st.write(f"**4. Lemmas:** {a.get('lemmas')}")
-        st.write(f"**5. POS tags:** {a.get('pos_tags') or 'install spaCy or NLTK tagger'}")
-        st.write(f"**6. Named entities:** {a.get('entities') or 'none'}")
-        st.write(f"**7. Sentiment:** {a.get('sentiment')}")
+for msg in st.session_state.messages:
+    with st.chat_message(msg["role"]):
+        st.markdown(msg["content"])
