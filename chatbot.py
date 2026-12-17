@@ -45,7 +45,8 @@ from sklearn.pipeline import FeatureUnion, Pipeline
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
-DATA_DIR = Path(__file__).parent 
+_HERE = Path(__file__).parent
+DATA_DIR = _HERE / "data" if (_HERE / "data" / "intents.json").exists() else _HERE
 HEADERS = {"User-Agent": "SmartKnowledgeAssistant/1.0 (university NLP project)"}
 CONFIDENCE_THRESHOLD = 0.30     # below this the message is treated as an open question
 ABOUT_EN = """Omar Ahmed is an Artificial Intelligence Engineer who studied at Delta University for Science and Technology. He is 22 years old and was born on June 10, 2004, in Mansoura, Dakahlia Governorate, Egypt.
@@ -68,13 +69,11 @@ except ImportError:  # pragma: no cover
     nltk = None
     HAS_NLTK = False
 
-try:
+SPACY_NLP = None
+try:                                   # spaCy is optional; it may be broken on very new Python versions
     import spacy
-    try:
-        SPACY_NLP = spacy.load("en_core_web_sm")
-    except Exception:
-        SPACY_NLP = None
-except ImportError:  # pragma: no cover
+    SPACY_NLP = spacy.load("en_core_web_sm")
+except BaseException:                  # ImportError, KeyError, OSError... any failure -> use the built-in fallback
     SPACY_NLP = None
 
 
