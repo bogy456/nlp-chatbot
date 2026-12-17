@@ -79,3 +79,4 @@ if user_text:
 for msg in st.session_state.messages:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
+st.caption("Made by Omar Ahmed")
