@@ -26,7 +26,7 @@ with st.sidebar:
     st.header("🤖 Smart Knowledge Assistant")
     st.caption("NLP project · intent classification · NER · sentiment · Wikipedia · weather API")
 
-     st.markdown("**Made by Omar Ahmed** 👨‍💻")
+    st.markdown("**Made by Omar Ahmed** 👨‍💻")
     st.subheader("Try these")
     examples = ["Who is Albert Einstein?", "Where was he born?", "Tell me more",
                 "What's the weather in Cairo?", "What about London?", "What is 25 * 4 + 10?",
