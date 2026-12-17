@@ -16,7 +16,7 @@ st.markdown("""
 
 @st.cache_resource(show_spinner="Training the NLP models...")
 def load_bot() -> ChatBot:
-    return ChatBot()          # the models are shared, the conversation state is per user
+    return ChatBot()         
 
 
 bot = load_bot()
@@ -28,11 +28,10 @@ if "messages" not in st.session_state:
     st.session_state.state = ConversationState()
     st.session_state.last = None
 
-# ------------------------------------------------------------------ sidebar
 with st.sidebar:
     st.header("🤖 Smart Knowledge Assistant")
     st.caption("NLP project · intent classification · NER · sentiment · Wikipedia · weather API")
-
+   
     with st.expander("🔑 AI model (for code, quizzes, any question)", expanded=not llm_status()):
         st.caption("Wikipedia can't solve code or quizzes. Add a FREE key from console.groq.com/keys "
                    "(no credit card) so the bot can use a language model.")
@@ -44,7 +43,7 @@ with st.sidebar:
             for v in ("GROQ_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
                 os.environ.pop(v, None)
             os.environ[var] = key.strip()
-        st.write("Status: " + (f"✅ {llm_status()}" if llm_status() else "❌ not connected"))
+        st.write("Status: " + (f"✅ {llm_status()}" if llm_status() else "❌ not connected"))    
     st.subheader("Try these")
     examples = ["Who is Albert Einstein?", "Where was he born?", "Tell me more",
                 "What's the weather in Cairo?", "What about London?", "What is 25 * 4 + 10?",
