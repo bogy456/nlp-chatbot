@@ -26,7 +26,18 @@ with st.sidebar:
     st.header("🤖 Smart Knowledge Assistant")
     st.caption("NLP project · intent classification · NER · sentiment · Wikipedia · weather API")
 
-    st.markdown("**Made by Omar Ahmed** 👨‍💻")
+    with st.expander("🔑 AI model (for code, quizzes, any question)", expanded=not llm_status()):
+        st.caption("Wikipedia can't solve code or quizzes. Add a FREE key from console.groq.com/keys "
+                   "(no credit card) so the bot can use a language model.")
+        provider = st.selectbox("Provider", ["Groq (free)", "Gemini (free)", "OpenAI", "Anthropic"])
+        key = st.text_input("API key", type="password", placeholder="paste your key here")
+        if key:
+            var = {"Groq": "GROQ_API_KEY", "Gemini": "GEMINI_API_KEY", "OpenAI": "OPENAI_API_KEY",
+                   "Anthropic": "ANTHROPIC_API_KEY"}[provider.split()[0]]
+            for v in ("GROQ_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
+                os.environ.pop(v, None)
+            os.environ[var] = key.strip()
+        st.write("Status: " + (f"✅ {llm_status()}" if llm_status() else "❌ not connected"))
     st.subheader("Try these")
     examples = ["Who is Albert Einstein?", "Where was he born?", "Tell me more",
                 "What's the weather in Cairo?", "What about London?", "What is 25 * 4 + 10?",
