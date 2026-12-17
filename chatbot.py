@@ -48,6 +48,14 @@ warnings.filterwarnings("ignore", category=UserWarning)
 DATA_DIR = Path(__file__).parent 
 HEADERS = {"User-Agent": "SmartKnowledgeAssistant/1.0 (university NLP project)"}
 CONFIDENCE_THRESHOLD = 0.30     # below this the message is treated as an open question
+ABOUT_EN = """Omar Ahmed is an Artificial Intelligence Engineer who studied at Delta University for Science and Technology. He is 22 years old and was born on June 10, 2004, in Mansoura, Dakahlia Governorate, Egypt.
+He is passionate about Information Technology and Artificial Intelligence, with a strong interest in programming, technology, web development, and AI-powered applications.
+Omar is someone who believes in understanding how things work rather than simply implementing them. He is always looking for the best ways to improve himself and develop his technical skills. His interests cover various fields, including Python, JavaScript, Machine Learning, Deep Learning, and Computer Vision.
+He enjoys turning creative ideas into practical projects, whether developing websites or building intelligent applications. He also has a passion for creativity and design, pays close attention to details, and always strives to add his own personal touch to everything he creates.
+Omar is committed to continuous learning and personal growth, constantly working to improve his academic and professional abilities while gaining knowledge and experience from every new opportunity."""
+ABOUT_AR = """عمر احمد هو مهندس ذكاء اصطناعي درس بجامعه الدلتا للعلوم و التكنولوجيا عمره 22 عام ولد بمحافظه الدقهليه مدينه المنصوره بتاريخ 10 يونيو 2004 مهتم بمجال تكنولوجيا المعلومات والذكاء الاصطناعي، مهتم بالبرمجة والتكنولوجيا وتطوير الويب وتطبيقات الذكاء الاصطناعي.
+شخص بيحب يفهم الحاجة مش مجرد ينفذها، ودايمًا بيدور على الطريقة الأفضل لتطوير نفسه ومهاراته. عنده اهتمام بمجالات متعددة زي Python وJavaScript وMachine Learning وDeep Learning وComputer Vision، وبيحب يحوّل الأفكار لمشاريع عملية، سواء كانت مواقع ويب أو تطبيقات ذكية.
+عنده شغف بالإبداع والتصميم، وبيحب يهتم بالتفاصيل ويضيف لمسته الخاصة في كل حاجة بيعملها. كمان بيهتم بالتعلّم المستمر، وبيسعى دايمًا لتطوير مستواه الأكاديمي والعملي والاستفادة من كل تجربة جديدة."""
 FAQ_THRESHOLD = 0.55            # minimum cosine similarity to answer from the FAQ
 
 # --------------------------------------------------------------------------- #
@@ -657,7 +665,9 @@ class ChatBot:
             if state.name:
                 return Reply(f"Your name is {state.name}.", "recall_name", 1.0, "memory")
             return Reply("You haven't told me your name yet. Say 'my name is ...'.", "recall_name", 1.0, "memory")
-
+        # about the author (custom answer)
+        if re.search(r"(who\s+is|who's|tell me about|about)\s+omar\s+ahmed|(من\s+هو|مين|حدثني عن|اخبرني عن|عن)\s+عمر\s+[اأإ]حمد", text, re.I):
+            return Reply(ABOUT_AR if ar else ABOUT_EN, "about_author", 1.0, "custom answer")
         # 3) calculator
         result = try_math(text)
         if result:
