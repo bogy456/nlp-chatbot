@@ -665,7 +665,7 @@ class ChatBot:
                 return Reply(f"Your name is {state.name}.", "recall_name", 1.0, "memory")
             return Reply("You haven't told me your name yet. Say 'my name is ...'.", "recall_name", 1.0, "memory")
         # about the author (custom answer)
-        if re.search(r"(who\s+is|who's|tell me about|about)\s+omar\s+ahmed|(من\s+هو|مين|حدثني عن|اخبرني عن|عن)\s+عمر\s+[اأإ]حمد", text, re.I):
+        if re.search(r"(who\s+is|who's|tell me about|about)\s+omar\s+ahmed|(من\s+هو مين|مين هو|حدثني عن|اخبرني عن|عن)\s+عمر\s+[اأإ]حمد", text, re.I):
             return Reply(ABOUT_AR if ar else ABOUT_EN, "about_author", 1.0, "custom answer")
         # 3) calculator
         result = try_math(text)
