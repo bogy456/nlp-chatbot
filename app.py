@@ -5,7 +5,14 @@ from chatbot import ChatBot, ConversationState, evaluate, SPACY_NLP, HAS_NLTK, l
 import os
 
 st.set_page_config(page_title="Smart Knowledge Assistant", page_icon="🤖", layout="wide")
-
+st.markdown("""
+<style>
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li {
+    font-weight: 700 !important;
+}
+</style>
+""", unsafe_allow_html=True)
 
 @st.cache_resource(show_spinner="Training the NLP models...")
 def load_bot() -> ChatBot:
